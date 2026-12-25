@@ -1,4 +1,5 @@
 import math
+import os
 from matplotlib import pyplot as plt
 import numpy as np
 
@@ -64,9 +65,8 @@ HOA_FEES = 0
 # you are receiving here, in dollars.
 GIFT = 0
 
-# California? If true, tax-assessed value will increase at the maximum
-# California value of 2% per year or the ASSUMED_ANNUAL_APPRECIATION, whichever
-# is lower.
+# California? If true, tax-assessed value will increase by 2% per year (the
+# maximum under Proposition 13) or by ASSUMED_INFLATION, whichever is lower.
 # If not in California, tax-assessed value will match whatever the home value is
 # throughout the period.
 IN_CALIFORNIA = True
@@ -219,7 +219,7 @@ def simulate(assumed_annual_apprecation,
                 fixed_costs['insurance'][-1] * (1+inflation/100))
             tax_assessed_value.append(
                 home_values[-1] if not IN_CALIFORNIA else (
-                    tax_assessed_value[-1]*(1+max(2,ASSUMED_ANNUAL_APPRECATION)/100)))
+                    tax_assessed_value[-1]*(1+min(2, inflation)/100)))
             fixed_costs['property_tax'].append(
                 PROPERTY_TAX_RATE/100/12*tax_assessed_value[-1])
             rent.append(rent[-1]*(1+rental_inflation/100))
@@ -298,11 +298,11 @@ else:
     if breakeven_periods.count(None) == 0:
         print(("After {} attempts, you always break even. It takes on average " +
               "{} years.").format(breakeven_times, average_breakeven))
-        print("Breaking even could take as little as {} years or as long as " +
-              "{} years.".format(min_breakeven, max_breakeven))
+        print(("Breaking even could take as little as {} years or as long as " +
+              "{} years.").format(min_breakeven, max_breakeven))
     elif breakeven_times == 0:
-        print("After {} attempts, you never break even. It'll always be " +
-              "better to rent.".format(len(breakeven_periods)))
+        print(("After {} attempts, you never break even. It'll always be " +
+              "better to rent.").format(len(breakeven_periods)))
     else:
         print(("You break even in {} out of {} simulations. When you break " +
               "even it takes on average {} years.").format(
@@ -313,6 +313,8 @@ else:
 print("The average ending present value benefit of owning over renting " +
       "is ${}".format(
           round(np.average([x[-1] for x in present_value_benefits]), 2)))
+
+os.makedirs('output', exist_ok=True)
 
 years = np.arange(0, YEARS_OF_MORTGAGE, 1/12)
 

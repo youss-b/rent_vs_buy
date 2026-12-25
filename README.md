@@ -13,11 +13,11 @@ python rent_vs_buy_model.py
 ## Example Output
 
 ```
-Your down payment will be $100000.0
-Your monthly mortgage payment, excluding insurance and taxes, will be $2554.64
-You break even in 10 out of 11 simulations. When you break even it takes on average 7.28 years.
-Breaking even could take as little as 3.92 years or as long as 14.67 years.
-The average ending present value benefit of owning over renting is $109660.81
+Your down payment will be $153140.0
+Your monthly mortgage payment, excluding insurance and taxes, will be $3912.17
+You break even in 6 out of 11 simulations. When you break even it takes on average 12.83 years.
+Breaking even could take as little as 7.42 years or as long as 18.67 years.
+The average ending present value benefit of owning over renting is $64901.92
 ```
 
 ![Example Graph 1](images/graph_1.png)
